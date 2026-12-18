@@ -3,7 +3,7 @@
 using namespace std;
 bool isvalid(vector<int>& possibleValues, int max, int k){
     int maxDistance = 0, divide = 1;
-    for (int i = 0; i < possibleValues.size(); i++)//ok
+    for (int i = 0; i < possibleValues.size(); i++)//hmmmm
     {
         if (possibleValues[i] > max) return false;
         if (possibleValues[i] >= max)
