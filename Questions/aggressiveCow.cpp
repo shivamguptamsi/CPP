@@ -1,39 +1,35 @@
 #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
-bool isvalid(vector<int>& possibleValues, int max, int k){
-    int maxDistance = 0, divide = 1;
-    for (int i = 0; i < possibleValues.size(); i++)//hmmmm
+bool isValid(vector<int>& possibleValues, int max, int k){
+    int lastDistance = possibleValues[0], divide = 1;
+    for (int i = 1; i < possibleValues.size(); i++)//hmmmm
     {
-        if (possibleValues[i] > max) return false;
-        if (possibleValues[i] >= max)
+        if (possibleValues[i] - lastDistance >= max)
         {
-            maxDistance += possibleValues[i];
-        }
-        else{
             divide++;
-            maxDistance = possibleValues[i];
+            lastDistance = possibleValues[i];
+        }
+        if (divide == k){
+            return true;
         }
     }
-    return divide > k ? false : true;
+    return false;
 }
 int maxDistance(vector<int>& position, int m) {
-    int sum = 0;
-    for (int i = 0; i < position.size(); i++)
-    {
-        sum += position[i];
-    }
+    sort(position.begin(), position.end());
     int ans = -1;
-    int start = position[0], end=position[-1];
+    int start = position[0], end=position[position.size()-1] - position[0];
     while (start<=end)
     {
         int mid = start + (end-start)/2;
-        if (isvalid(position, mid, m)){
-            ans =mid;
-            end = mid-1;
+        if (isValid(position, mid, m)){
+            ans = mid;
+            start = mid+1;
         }
         else{
-            start = mid +1;
+            end = mid-1;
         }
     }
     
@@ -41,7 +37,7 @@ int maxDistance(vector<int>& position, int m) {
 }
 int main()
 {
-    vector<int> position = {1, 2, 3, 4, 7};
+    vector<int> position = {1, 2, 3};
     int m = 3;
     cout << maxDistance(position, m) << endl;
     return 0;
